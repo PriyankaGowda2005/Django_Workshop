@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Views & URLs Examples</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; }
+        h1 { color: #0C4B33; }
+        .example { margin: 20px 0; padding: 20px; background: #f9f9f9; border-left: 4px solid #0C4B33; }
+        .example h3 { margin-top: 0; color: #0C4B33; }
+        .code { background: #f4f4f4; padding: 15px; border-radius: 5px; font-family: monospace; margin: 10px 0; }
+        a { color: #0C4B33; text-decoration: none; font-weight: bold; }
+        a:hover { text-decoration: underline; }
+        .try-link { display: inline-block; margin-top: 10px; padding: 8px 15px; background: #0C4B33; color: white; border-radius: 5px; }
+        .try-link:hover { background: #0a3d28; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔗 Views & URLs Examples</h1>
+        <p>Explore different types of views and URL patterns in Django.</p>
+        
+        {% for example in examples %}
+        <div class="example">
+            <h3>{{ example.name }}</h3>
+            <p>{{ example.description }}</p>
+            <div class="code">
+                URL: <strong>{{ example.url }}</strong>
+            </div>
+            <a href="{{ example.url }}" class="try-link">Try it →</a>
+        </div>
+        {% endfor %}
+        
+        <h2>Key Concepts:</h2>
+        <div class="code">
+<strong>Function-Based Views:</strong>
+- Simple Python functions
+- Take HttpRequest as parameter
+- Return HttpResponse
+
+<strong>URL Patterns:</strong>
+- Map URLs to views
+- Can capture parameters
+- Support named URLs
+
+<strong>URL Parameters:</strong>
+- &lt;str:name&gt; - String parameter
+- &lt;int:id&gt; - Integer parameter
+- &lt;slug:slug&gt; - Slug parameter
+        </div>
+        
+        <p><a href="/">← Back to Home</a></p>
+    </div>
+</body>
+</html>
+

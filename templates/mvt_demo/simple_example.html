@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple MVT Example</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 40px; background: #f5f5f5; }
+        .container { max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; }
+        h1 { color: #0C4B33; }
+        .message { padding: 20px; background: #e8f5e9; border-left: 4px solid #0C4B33; margin: 20px 0; }
+        .code { background: #f4f4f4; padding: 15px; border-radius: 5px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Simple MVT Example</h1>
+        
+        <div class="message">
+            <h2>Message from View:</h2>
+            <p><strong>{{ message }}</strong></p>
+        </div>
+        
+        <div class="message">
+            <h2>Data from Model:</h2>
+            <p>{{ data_from_model }}</p>
+        </div>
+        
+        <h2>How it works:</h2>
+        <div class="code">
+<strong>View (views.py):</strong>
+def simple_mvt(request):
+    data = {
+        'message': 'Hello from View!',
+        'data_from_model': 'This would come from a Model'
+    }
+    return render(request, 'template.html', data)
+
+<strong>Template (this file):</strong>
+{{ message }}  ← Displays data from view
+        </div>
+        
+        <p><a href="/mvt-demo/">← Back to MVT Demo</a> | <a href="/">Home</a></p>
+    </div>
+</body>
+</html>
+

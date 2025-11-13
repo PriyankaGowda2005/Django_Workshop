@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Detail</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+        .container { max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; }
+        h1 { color: #0C4B33; }
+        .detail-item { margin: 15px 0; padding: 10px; background: #f9f9f9; }
+        .detail-item strong { color: #0C4B33; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Student Details</h1>
+        
+        <div class="detail-item">
+            <strong>Name:</strong> {{ student.name }}
+        </div>
+        <div class="detail-item">
+            <strong>Email:</strong> {{ student.email }}
+        </div>
+        <div class="detail-item">
+            <strong>Age:</strong> {{ student.age }}
+        </div>
+        <div class="detail-item">
+            <strong>Enrolled Date:</strong> {{ student.enrolled_date }}
+        </div>
+        <div class="detail-item">
+            <strong>Status:</strong> {{ student.get_status }}
+        </div>
+        <div class="detail-item">
+            <strong>Days Since Enrollment:</strong> {{ student.days_since_enrollment }} days
+        </div>
+        
+        {% if student.bio %}
+        <div class="detail-item">
+            <strong>Bio:</strong> {{ student.bio }}
+        </div>
+        {% endif %}
+        
+        <p><a href="/models-demo/">← Back to Models Demo</a></p>
+    </div>
+</body>
+</html>
+
